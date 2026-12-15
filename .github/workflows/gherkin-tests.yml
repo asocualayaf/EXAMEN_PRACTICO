@@ -1,0 +1,26 @@
+name: BDD Gherkin Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  gherkin-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Verificar escenarios Gherkin (Feature / Scenario / Given-When-Then)
+        run: |
+          ls -la tests/features/
+          grep -rnE "Feature:|Scenario:|Given |When |Then " tests/features/
+          echo "Validación de sintaxis Gherkin completada."

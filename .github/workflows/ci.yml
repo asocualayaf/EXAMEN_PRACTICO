@@ -1,0 +1,28 @@
+name: CI Pipeline - SIV-MAG
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate-structure-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código fuente
+        uses: actions/checkout@v4
+
+      - name: Verificar estructura de documentación y trazabilidad
+        run: |
+          test -f README.md
+          test -d docs/requirements
+          test -d docs/user-stories
+          test -d docs/quality
+          test -d tests/features
+          echo "Estructura de proyecto verificada correctamente."
+
+      - name: Validar sintaxis YAML de templates e workflows
+        run: |
+          python3 -c "import yaml, glob; [yaml.safe_load(open(f)) for f in glob.glob('.github/**/*.yml', recursive=True)]"
+          echo "Archivos YAML válidos."
